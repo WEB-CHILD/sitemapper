@@ -78,8 +78,7 @@ query-string variants (`?id=…`, `;jsessionid=…`) count once, so the numbers
 describe the site's structure, not crawl volume. An extensionless last segment
 (`/search`, `/servlet/dict`) counts as a folder.
 
-Site quirks are handled by rules based on the shape of the data, not by settings
-per site:
+Site quirks are handled by rules based on the shape of the data:
 
 - **Grouping small folders.** When a folder has more than 50 subfolders holding
   at most 2 pages each, those small subfolders are gathered in one group row,
@@ -107,8 +106,8 @@ per site:
 - **Flags.** Asset, mail and test hosts (`static.`, `img.`, `mail.`…) are flagged
   `service`, and folders such as `css`, `js` and `images` are flagged
   `technical`, by name only. Flagged rows are greyed out but shown; tick "Hide
-  service / technical" on the page to hide them. `cgi-bin` is not flagged: on
-  1990s sites it often served real content (dr.dk's teletext pages, for one).
+  service / technical" on the page to hide them. `cgi-bin` is not flagged as 
+  1990s sites it often served real content.
 - **Real paths in a query parameter.** Some CMSs serve every page from one
   template, with the page's real location in a parameter
   (`/templates/x.aspx?nroriginalurl=/sport/`). `--path-param nroriginalurl` files
