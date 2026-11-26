@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__HOST__ sitemap</title>
+<style>
+:root{
+  --bg:#f6f6f3; --panel:#ffffff; --ink:#1d2733; --muted:#66727f; --line:#e2e5e9; --line2:#eef0f2;
+  --mix:#14919b; --other:#8ea2b5; --svc:#cfd4d9;
+  --hl:#fff6d6;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column}
+header{padding:20px 28px 10px}
+h1{font-size:20px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;max-width:980px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 28px 12px}
+.toolbar input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:230px;background:#fff}
+.toolbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+.toolbar select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.btn{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#f0f2f4}
+.years{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.years .lab{color:var(--muted);margin-right:2px}
+.chip{font:inherit;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 28px 10px;color:var(--muted);font-size:12.5px;align-items:center}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:0 28px 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:0}
+.tablewrap{overflow:auto;position:relative}
+.grid{min-width:calc(480px + var(--ny) * 34px)}
+.row{display:grid;grid-template-columns:minmax(330px,1fr) 132px repeat(var(--ny),34px);align-items:stretch;border-bottom:1px solid var(--line2);min-height:28px}
+.row:hover{background:#f7f9fb}
+.row.sel{background:var(--hl)}
+.head{position:sticky;top:0;z-index:3;background:#fbfbfa;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:600}
+.head .c{display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;background:none;font:inherit;color:inherit;padding:6px 0}
+.head .c:hover{color:var(--ink)}
+.head .c.ycol{color:#fff;background:var(--ink)}
+.nm{display:flex;align-items:center;gap:6px;padding:3px 8px;min-width:0}
+.tg{flex:none;width:20px;height:20px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:11px;border-radius:4px;padding:0}
+.tg:hover{background:#e9edf1}
+.tg.empty{visibility:hidden}
+.n{font-weight:600;white-space:nowrap;cursor:pointer}
+.n:hover{text-decoration:underline}
+.ti{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:12.5px}
+.tag{flex:none;font-size:10.5px;font-weight:650;letter-spacing:.02em;padding:1px 6px;border-radius:999px;color:#fff;line-height:1.5}
+.tag.svc{background:#aab1b8}.tag.new{background:#d9822b}
+.pg{display:flex;align-items:center;gap:6px;padding:0 8px;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
+.pg .bar{flex:1;height:5px;background:#eef1f4;border-radius:3px;overflow:hidden}
+.pg .bar i{display:block;height:100%;background:var(--c,#8ea2b5);border-radius:3px}
+.pg .num{width:54px;text-align:right}
+.c{position:relative;display:flex;align-items:center;justify-content:center}
+.c.ycol{background:#f2f4f6}
+.c.on::before{content:"";position:absolute;inset:6px 2px;border-radius:4px;background:var(--c)}
+.c.f::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;opacity:.95}
+.row.svc .n,.row.svc .ti{color:#9aa3ab;font-weight:500}
+.row.svc .n{font-style:italic}
+.row.fold .n{font-style:italic;font-weight:500;color:var(--muted)}
+.side{padding:16px 18px;overflow:auto}
+.side h2{font-size:15px;margin:0 0 2px;word-break:break-all}
+.side .path{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);word-break:break-all}
+.side dl{margin:14px 0 0;display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:13px}
+.side dt{color:var(--muted)}
+.side dd{margin:0}
+.side .yrs{display:flex;flex-wrap:wrap;gap:3px}
+.side .yrs span{font-size:11.5px;padding:1px 6px;border-radius:5px;background:#e8ecef;color:#3a4652}
+.side .yrs span.on{background:var(--c);color:#fff}
+.side a{color:#0b5cad}
+.note{margin-top:14px;padding:9px 11px;border-radius:8px;background:#f3f5f7;color:#4b5764;font-size:12.5px}
+.empty-msg{color:var(--muted);font-size:13px}
+footer{padding:0 28px 16px;color:var(--muted);font-size:12px;max-width:1100px}
+.status{margin-left:auto;color:var(--muted);font-size:12.5px}
+:focus-visible{outline:2px solid #2f7fd6;outline-offset:1px}
+@media (max-width:980px){
+  .main{grid-template-columns:1fr;grid-auto-rows:minmax(300px,auto)}
+  body{display:block}
+  .tablewrap{max-height:70vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>__HEADING__</h1>
+  <div class="sub">One tree of every site level found in the archive: hosts, sections and subsections. The year columns show when each level was present; the dot marks the first year. Long runs of small folders (often one per user, club or ID) are gathered in a collapsed group; open it to see them. <span class="tbl">Labels appear only on the levels the research table names; everything else is uncategorised. </span>Click a name for details, click a year to see only what existed then.</div>
+</header>
+
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Search names and titles…" aria-label="Search">
+  <label class="tbl" title="Only levels listed in the research table, plus their parent levels"><input id="trk" type="checkbox" checked> Only the research sites</label>
+  <label><input id="svc" type="checkbox"> Hide service / technical <span id="svcn" style="color:var(--muted)"></span></label>
+  <label>Sort <select id="sort"><option value="pages">Most pages</option><option value="name">Name</option><option value="first">First seen</option></select></label>
+  <button class="btn" id="exp">Expand all</button>
+  <button class="btn" id="col">Collapse all</button>
+  <span class="status" id="status"></span>
+</div>
+<div class="toolbar" style="padding-top:0">
+  <div class="years" id="yearchips"><span class="lab">Year</span></div>
+</div>
+<div class="legend">
+  <span class="tbl" id="labels" style="display:contents"></span>
+  <span class="tbl"><i class="sw" style="background:var(--mix)"></i>Several labels</span>
+  <span><i class="sw" style="background:var(--other)"></i>Not categorised</span>
+  <span><i class="sw" style="background:var(--svc)"></i>Service / technical</span>
+  <span>● first year seen</span>
+</div>
+
+<div class="main">
+  <div class="card tablewrap" id="wrap">
+    <div class="grid">
+      <div class="row head" id="head"></div>
+      <div id="body"></div>
+    </div>
+  </div>
+  <aside class="card side" id="side"><div class="empty-msg">Select a row to see its details, first crawl and an archive link.</div></aside>
+</div>
+
+<footer>
+  __FOOTER__
+</footer>
+
+<script>
+const RAW = __DATA__;
+const Y0 = __Y0__, NY = __NY__;
+const HAS_TABLE = __HASTABLE__, MAIN = __MAINHOST__, FOLDED_CSV = __FOLDEDCSV__;
+document.documentElement.style.setProperty('--ny', NY);
+if (!HAS_TABLE) document.querySelectorAll('.tbl').forEach(e => e.style.display = 'none');
+const YEARS = Array.from({length:NY}, (_,i)=>Y0+i);
+// Vetted levels from the research table (generated from the Sites tab): key = host+path
+const VET = __VET__;
+const SW_BASE = __SWBASE__; // base address of local SolrWayback playback
+// Labels from the research table, in table order: {tag, name, color}
+const LABELS = __LABELS__;
+const AUD = Object.fromEntries(LABELS.map(l => [l.tag, l.name]));
+const COL = Object.fromEntries(LABELS.map(l => [l.tag, l.color]));
+for (const l of LABELS) {
+  const s = document.createElement('span'), i = document.createElement('i');
+  i.className = 'sw'; i.style.background = l.color; s.append(i, l.name);
+  document.getElementById('labels').appendChild(s);
+}
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ---------- build the tree ----------
+const nodes = new Map(); const roots = [];
+for (const r of RAW) {
+  const [host,path,depth,pages,fy,ly,mask,title,ts,url,flag,folded,grouped] = r;
+  nodes.set(host+path, {host,path,depth,pages,fy,ly,mask,title,ts,url,flag,folded,grouped,children:[],parent:null,key:host+path,v:null,hasV:false});
+}
+const parentPath = p => { const s=p.slice(0,-1); return s.slice(0, s.lastIndexOf('/')+1); };
+for (const n of nodes.values()) {
+  // members of a group of small folders (or hosts) hang under the group row
+  const par = n.grouped ? nodes.get(n.depth === 0 ? '{folded}/' : n.host+parentPath(n.path)+'{folded}/')
+            : n.depth === 0 ? null : nodes.get(n.host+parentPath(n.path)) || nodes.get(n.host+'/');
+  if (par) { n.parent = par; par.children.push(n); } else roots.push(n);
+}
+const setLevel = (n, l) => { n.lvl = l; for (const c of n.children) setLevel(c, l+1); };
+for (const r of roots) setLevel(r, 0);
+let maxPages = 1, flagged = 0;
+for (const n of nodes.values()) {
+  n.v = VET[n.key] || null;
+  if (n.pages > maxPages && n.depth > 0) maxPages = n.pages;
+  if (n.flag) flagged++;
+}
+for (const n of nodes.values()) if (n.v) for (let a=n.parent; a && !a.hasV; a=a.parent) a.hasV = true;
+document.getElementById('svcn').textContent = '('+flagged+')';
+
+// ---------- state ----------
+const OPEN0 = () => new Set([MAIN+'/']);
+const S = {q:'', tracked:HAS_TABLE, hide:false, year:0, sort:'pages', open:OPEN0(), sel:null, all:false};
+const $ = id => document.getElementById(id);
+const h = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
+const bit = y => 1 << (y - Y0);
+const audOf = n => n.v ? LABELS.map(l => l.tag).filter(a => n.v.a[a]) : [];
+const color = n => n.flag ? 'var(--svc)' : n.v ? (audOf(n).length===1 ? COL[audOf(n)[0]] : 'var(--mix)') : 'var(--other)';
+const runs = ys => { const a=[...ys].sort((x,y)=>x-y), o=[]; for (let i=0;i<a.length;){ let j=i; while(j+1<a.length && a[j+1]===a[j]+1) j++; o.push(j>i ? a[i]+'–'+a[j] : ''+a[i]); i=j+1; } return o.join('; '); };
+const dname = n => {
+  if (n.folded) return n.folded.toLocaleString('en') + (n.depth === 0 ? ' small hosts' : ' small folders');
+  if (n.depth === 0) return n.host;
+  const segs = n.path.split('/').filter(Boolean); let s = segs[segs.length-1];
+  try { s = decodeURIComponent(s); } catch(e) {}
+  return s + '/';
+};
+const fmtTs = ts => ts && ts.length>=12 ? (+ts.slice(6,8))+' '+MON[+ts.slice(4,6)-1]+' '+ts.slice(0,4)+', '+ts.slice(8,10)+':'+ts.slice(10,12)+' UTC' : '';
+
+// ---------- filtering ----------
+function markSearch(n, q) {
+  let m = !q || (dname(n)+' '+n.title+' '+n.host+n.path).toLowerCase().includes(q);
+  n._self = m;
+  let any = m;
+  for (const c of n.children) if (markSearch(c, q)) any = true;
+  n._sm = any;
+  return any;
+}
+const passes = n =>
+  !(n.flag && S.hide) &&
+  !(S.year && !(n.mask & bit(S.year))) &&
+  !(S.tracked && !(n.v || n.hasV)) &&
+  !(S.q && !n._sm);
+const sorters = {
+  pages:(a,b)=>b.pages-a.pages,
+  name:(a,b)=>dname(a).localeCompare(dname(b)),
+  first:(a,b)=>a.fy-b.fy || b.pages-a.pages
+};
+function kids(n) {
+  const c = n.children.filter(passes);
+  c.sort((a,b)=> (!!a.flag - !!b.flag) || (!!a.folded - !!b.folded) || sorters[S.sort](a,b));
+  return c;
+}
+
+// ---------- rendering ----------
+const body = $('body');
+function row(n) {
+  const el = h('div','row'+(n.flag?' svc':'')+(n.folded?' fold':'')+(S.sel===n?' sel':''));
+  el.style.setProperty('--c', color(n));
+  const nm = h('div','nm'); nm.style.paddingLeft = (8 + n.lvl*18)+'px';
+  const hasKids = n.children.some(passes);
+  const open = S.q ? hasKids : S.open.has(n.key);
+  const tg = h('button','tg'+(hasKids?'':' empty'), open?'▾':'▸');
+  tg.setAttribute('aria-expanded', String(open)); tg.setAttribute('aria-label','Expand or collapse');
+  tg.onclick = e => { e.stopPropagation(); if (S.q) return; open ? S.open.delete(n.key) : S.open.add(n.key); draw(); };
+  nm.appendChild(tg);
+  const name = h('span','n',dname(n)); name.onclick = () => { S.sel = n; draw(); showSide(n); };
+  nm.appendChild(name);
+  if (n.v && !n.flag) for (const a of audOf(n)) { const tg2 = h('span','tag', a); tg2.style.background = COL[a]; tg2.title = AUD[a]; nm.appendChild(tg2); }
+  if (n.flag) nm.appendChild(h('span','tag svc', n.flag));
+  if (S.year && n.fy === S.year) nm.appendChild(h('span','tag new','new'));
+  if (n.title) nm.appendChild(h('span','ti', n.title));
+  el.appendChild(nm);
+  const pg = h('div','pg');
+  const bar = h('span','bar'); const fill = document.createElement('i');
+  fill.style.width = Math.max(2, Math.round(100*Math.log10(n.pages+1)/Math.log10(maxPages+1)))+'%';
+  if (n.depth===0) fill.style.width = '100%';
+  bar.appendChild(fill); pg.appendChild(bar); pg.appendChild(h('span','num', n.pages.toLocaleString('en')));
+  el.appendChild(pg);
+  for (let i=0;i<NY;i++) {
+    const y = Y0+i; let cls = 'c';
+    if (n.mask & bit(y)) cls += ' on';
+    if (n.fy === y) cls += ' f';
+    if (S.year === y) cls += ' ycol';
+    el.appendChild(h('div', cls));
+  }
+  return el;
+}
+let shown = 0;
+function walk(n, frag) {
+  shown++; frag.appendChild(row(n));
+  if (S.q ? true : S.open.has(n.key)) for (const c of kids(n)) walk(c, frag);
+}
+function draw() {
+  const top = $('wrap').scrollTop;
+  if (S.q) markSearch0();
+  const frag = document.createDocumentFragment(); shown = 0;
+  const rs = roots.filter(passes).sort((a,b)=> (a.host===MAIN ? -1 : b.host===MAIN ? 1 : 0) || (!!a.flag - !!b.flag) || (!!a.folded - !!b.folded) || sorters[S.sort](a,b));
+  for (const r of rs) walk(r, frag);
+  body.textContent = ''; body.appendChild(frag);
+  $('wrap').scrollTop = top;
+  $('status').textContent = shown.toLocaleString('en')+' rows shown' + (S.year ? ' · '+S.year : '');
+  document.querySelectorAll('#head .c').forEach((c,i)=>c.classList.toggle('ycol', S.year===Y0+i));
+  document.querySelectorAll('#yearchips .chip').forEach(c=>c.setAttribute('aria-pressed', String((+c.dataset.y||0)===S.year)));
+}
+function markSearch0() { for (const r of roots) markSearch(r, S.q); }
+
+// ---------- details ----------
+function showSide(n) {
+  const s = $('side'); s.textContent = '';
+  s.style.setProperty('--c', color(n));
+  s.appendChild(h('h2',null, n.depth===0 && !n.folded ? n.host : dname(n)));
+  s.appendChild(h('div','path', n.folded && n.depth===0 ? 'hosts with at most a couple of pages' : n.host + n.path));
+  if (n.title) { const t = h('div',null,n.title); t.style.marginTop='6px'; t.style.color='var(--muted)'; s.appendChild(t); }
+  const dl = h('dl');
+  const add = (k, v) => { dl.appendChild(h('dt',null,k)); const dd=h('dd'); if (v instanceof Node) dd.appendChild(v); else dd.textContent=v; dl.appendChild(dd); };
+  add('Archived pages', n.pages.toLocaleString('en'));
+  const yrs = h('div','yrs'); for (const y of YEARS) { const sp = h('span', (n.mask&bit(y))?'on':'', String(y)); yrs.appendChild(sp); }
+  add('Present in', yrs);
+  add('First crawl', fmtTs(n.ts) || '—');
+  if (n.ts && n.url) { const a = h('a',null,'Open in Wayback Machine'); a.href='https://web.archive.org/web/'+n.ts+'/'+n.url; a.target='_blank'; a.rel='noopener'; add('Archive link', a); }
+  if (n.ts && n.url) { const l = h('a',null,'Open in local SolrWayback'); l.href = SW_BASE + n.ts + '/' + n.url; l.target='_blank'; l.rel='noopener'; add('Local playback', l); }
+  if (n.v && !n.flag) {
+    add('Research table', h('div',null, n.v.n.join(' · ')));
+    for (const a of audOf(n)) { const w = h('div'); const t = h('span','tag', AUD[a]); t.style.background = COL[a]; t.style.marginRight='6px'; w.appendChild(t); w.appendChild(document.createTextNode(runs(n.v.a[a]))); add('Label', w); }
+  }
+  s.appendChild(dl);
+  if (n.folded) s.appendChild(h('div','note', n.children.length
+    ? 'This group gathers '+n.folded.toLocaleString('en')+' '+(n.depth===0?'hosts':'folders')+' that each hold only a page or two, so they do not crowd out the larger sections. Open it to see them; its pages and years add theirs up, and its first crawl is the earliest of them. They are also listed in '+FOLDED_CSV+'.'
+    : 'This row stands for '+n.folded.toLocaleString('en')+' '+(n.depth===0?'hosts':'folders')+' that each hold only a page or two, typically one per user, club or ID: too many to list here. Their pages and years are counted in this row; the first crawl is the earliest of them. Every name is listed in '+FOLDED_CSV+'.'));
+  else if (n.flag) s.appendChild(h('div','note', 'Marked "'+n.flag+'": this level is a '+(n.flag==='service'?'service or application area':'technical area')+' rather than editorial content, judged by its name only, so it is greyed out. Tick "Hide service / technical" to hide such rows.'));
+  else if (!n.v && HAS_TABLE) s.appendChild(h('div','note','Not listed in the research table, so it has no label (uncategorised).'));
+}
+
+// ---------- controls ----------
+const chips = $('yearchips');
+for (const y of [0, ...YEARS]) {
+  const b = h('button','chip', y ? String(y) : 'All years'); b.dataset.y = y; b.setAttribute('aria-pressed','false');
+  b.onclick = () => { S.year = y === S.year ? 0 : y; draw(); };
+  chips.appendChild(b);
+}
+const head = $('head');
+head.appendChild(h('div','nm','Site level')); head.appendChild(h('div','pg','Pages'));
+for (const y of YEARS) { const b = h('button','c', String(y).slice(2)); b.title = String(y); b.onclick = () => { S.year = S.year===y ? 0 : y; draw(); }; head.appendChild(b); }
+
+$('q').oninput = e => { S.q = e.target.value.trim().toLowerCase(); draw(); };
+$('trk').onchange = e => { S.tracked = e.target.checked; draw(); };
+$('svc').onchange = e => { S.hide = e.target.checked; draw(); };
+$('sort').onchange = e => { S.sort = e.target.value; draw(); };
+$('exp').onclick = () => { for (const n of nodes.values()) if (n.children.length) S.open.add(n.key); draw(); };
+$('col').onclick = () => { S.open = OPEN0(); draw(); };
+draw();
+</script>
+</body>
+</html>
