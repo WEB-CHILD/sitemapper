@@ -1,4 +1,4 @@
-# solrwayback-sitemap
+# sitemapper
 
 A one-page overview of every archived section of a website, built from a local
 [SolrWayback](https://github.com/netarchivesuite/solrwayback).
